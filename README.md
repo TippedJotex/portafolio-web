@@ -13,8 +13,8 @@ npm run dev
 
 ```bash
 npm install -g firebase-tools
-firebase init
 firebase login
+firebase init
 firebase projects:list
 firebase init hosting
 firebase deploy --only hosting
