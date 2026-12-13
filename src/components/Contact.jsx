@@ -1,12 +1,7 @@
-import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { FaWhatsapp, FaGithub, FaLinkedin  } from 'react-icons/fa';
 import SectionHeading from './SectionHeading.jsx';
-
-const contact = {
-  email: 'carlospuno1997@gmail.com',
-  github: 'https://github.com/TippedJotex',
-  linkedin: 'https://www.linkedin.com/in/carlos-alberto-puno-pino-b52882170/?isSelfProfile=true',
-  whatsapp: '56949824829',
-};
+import { contact } from '../data/contact.js';
 
 export default function Contact() {
   return (
@@ -24,9 +19,9 @@ export default function Contact() {
           <span>CONTACTO DIRECTO</span><h3>Construyamos algo útil.</h3>
           <p>Un buen proyecto comienza con una buena conversación.</p>
           <div className="social-links">
-            <a href={contact.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub <ArrowUpRight size={13} /></a>
-            <a href={contact.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn <ArrowUpRight size={13} /></a>
-            <a className="whatsapp-link" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp"><MessageCircle size={17} /> WhatsApp <ArrowUpRight size={13} /></a>
+            <a href={contact.github} target="_blank" rel="noreferrer" aria-label="Ver GitHub"><FaGithub size={17} /> GitHub <ArrowUpRight size={13} /></a>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="Ver LinkedIn"><FaLinkedin size={17} /> LinkedIn <ArrowUpRight size={13} /></a>
+            <a className="whatsapp-link" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp"><FaWhatsapp size={17} /> WhatsApp <ArrowUpRight size={13} /></a>
           </div>
         </div>
       </div>

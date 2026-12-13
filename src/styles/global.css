@@ -1584,6 +1584,7 @@ h1 {
   align-items: center;
   padding-top: 25px;
   padding-bottom: 30px;
+  padding-right: 90px;
   border-top: 1px solid rgba(153, 177, 211, .09);
   color: #68788e;
   font-size: 9px;
@@ -1787,6 +1788,21 @@ h1 {
 
   .project-visual {
     height: 220px;
+  }
+
+    .footer {
+    grid-template-columns: 1fr auto;
+    gap: 14px 20px;
+  }
+
+  .footer>span:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .footer .copyright {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 
@@ -2051,9 +2067,9 @@ h1 {
   }
 
   .footer {
-    grid-template-columns: 1fr auto;
-    gap: 18px 10px;
+    gap: 14px 10px;
     padding-top: 22px;
+    padding-right: 74px;
   }
 
   .footer>span:nth-child(2) {
@@ -2062,7 +2078,8 @@ h1 {
   }
 
   .footer .copyright {
-    justify-self: end;
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
   .project-modal {
@@ -2967,6 +2984,146 @@ h1 {
   line-height: 1.8;
 }
 
+/* ===== Experiencia 05 · Video IA ===== */
+.experience-card .preview.preview-ia {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.experience-card .preview-ia .preview-video {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  background: #000;
+  overflow: hidden;
+}
+
+.experience-card .preview-ia .preview-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Portada con botón de play */
+.video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+.video-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: .75;
+  transition: opacity .25s, transform .4s;
+}
+
+.video-poster:hover img {
+  opacity: .95;
+  transform: scale(1.03);
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(110deg, #3c72f5, #4d9ae9);
+  color: #fff;
+  box-shadow: 0 8px 30px #2868e566;
+  transition: transform .2s;
+}
+
+.video-play svg { margin-left: 3px; }
+
+.video-poster:hover .video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-label {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 600 10px monospace;
+  letter-spacing: 1px;
+  color: #dce8ff;
+  background: #080f1bcc;
+  border: 1px solid #294b7b;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, .3), 0 4px 12px rgba(0, 0, 0, .3);
+  transition: transform .3s, opacity .3s, box-shadow .2s;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+}
+
+.whatsapp-float.is-hidden {
+  opacity: 0;
+  transform: translateY(20px) scale(.9);
+  pointer-events: none;
+}
+
+.whatsapp-float-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  transition: max-width .3s ease;
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label {
+  max-width: 120px;
+}
+
+.whatsapp-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #25d366;
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse {
+  0%   { transform: scale(1);    opacity: .6; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
 @media (max-width:700px) {
   .experience-section {
     padding: 43px 0 48px;
@@ -3023,5 +3180,16 @@ h1 {
 
   .experience-bottom svg {
     margin-left: auto;
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    height: 50px;
+    padding: 0 12px;
+  }
+
+  .whatsapp-float-label {
+    display: none;
   }
 }

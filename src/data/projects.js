@@ -71,6 +71,22 @@ export const projects = [
     architecture: ['Interfaz de búsqueda', 'API', 'Reglas de acceso', 'Almacenamiento'],
     note: 'Archivos, nombres y fechas completamente ficticios para proteger información interna.',
   },
+  {
+    id: 'analitica ia',
+    number: '05',
+    category: 'ANALITICA IA',
+    title: 'Analisis mediante analitica IA',
+    summary: 'Contadores vehiculares mediante analaticia de IA',
+    role: 'Desarrollo de IA mediante herramientas como YOLO',
+    stack: ['FastAPI', 'Amazon S3', 'Python', 'MySQL', 'Yolo'],
+    visual: 'Video',
+    accent: 'red',
+    contributions: [
+      'Contador vehicular.',
+    ],
+    architecture: ['Contador vehicular', 'API', 'Almacenamiento'],
+    note: 'Contador vehicular para llevar un flujo continuo',
+  },
 ];
 
 export const technologyGroups = [
@@ -78,4 +94,5 @@ export const technologyGroups = [
   { title: 'Backend', items: ['Python', 'FastAPI', 'Flask', 'REST APIs', 'Socket.IO'] },
   { title: 'Datos e integración', items: ['MySQL', 'Redis', 'Amazon S3', 'MQTT', 'Webhooks'] },
   { title: 'Cloud & DevOps', items: ['AWS', 'Docker', 'Linux', 'Nginx', 'Git'] },
+  { title: 'Analitica IA', items: ['Python', 'Yolo', 'Linux', 'Git'] },
 ];
